@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Firefighter Job Circuit</title>
+  <style>
+    :root {
+      --bg: #0b0f14; --surface: #131a22; --surface-2: #1a232e; --border: #263242;
+      --text: #e8edf3; --muted: #97a4b5; --accent: #2f9dff; --accent-2: #ffb020; --radius: 12px;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { width: min(1000px, 92%); margin: 0 auto; }
+    header { border-bottom: 1px solid var(--border); padding: 1rem 0; }
+    a { color: var(--accent); }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 2.2rem 0 0.5rem; }
+    h2 { font-size: 1.35rem; margin: 2rem 0 0.5rem; }
+    p { color: var(--muted); }
+    .focus { color: var(--accent-2); font-weight: 600; }
+    .box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem; margin-top: 1rem; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); margin-top: 1rem; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    th, td { text-align: left; padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--border); font-size: 0.94rem; vertical-align: middle; }
+    th { background: var(--surface-2); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text); }
+    td { color: var(--muted); }
+    td:first-child { color: var(--text); font-weight: 600; }
+    td.center { text-align: center; }
+    tr:last-child td { border-bottom: none; }
+    input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); cursor: pointer; }
+    .row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+    .clock { font-size: 2.2rem; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 150px; }
+    .btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0.55rem 1rem; cursor: pointer; font: inherit; font-size: 0.92rem; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #04111d; font-weight: 700; }
+    .btn.danger { background: none; border: 1px solid #5a2b2b; color: #ff8a8a; }
+    .txt { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 0.5rem 0.6rem; font: inherit; font-size: 0.93rem; }
+    .status { color: var(--accent-2); font-size: 0.9rem; }
+    .log { list-style: none; display: grid; gap: 0.5rem; margin-top: 0.8rem; }
+    .log li { background: var(--surface-2); border-radius: 8px; padding: 0.6rem 0.9rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; color: var(--text); font-size: 0.93rem; }
+    footer { border-top: 1px solid var(--border); padding: 2rem 0; color: var(--muted); font-size: 0.88rem; margin-top: 3rem; }
+    footer p { font-size: 0.88rem; }
+    @media (max-width: 640px) {
+      table { min-width: 0; }
+      thead { display: none; }
+      tbody, tr, td { display: block; width: 100%; }
+      tr { border-bottom: 1px solid var(--border); padding: 0.6rem 0.8rem; }
+      td { border: none; padding: 0.25rem 0; }
+      td::before { content: attr(data-label); display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+      td.center { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container"><a href="index.html">&larr; Back to the training program</a></div>
+</header>
+
+<main class="container">
+  <h1>Firefighter Job Circuit</h1>
+  <p>Run the circuit for 3 rounds with about 2 minutes of rest between rounds. Check off each station as you finish it, start the timer, and save the run to track your times over time. <span class="focus">Repeat every 4 weeks.</span></p>
+
+  <div class="box">
+    <div class="row">
+      <span class="clock" id="ff-clock">00:00</span>
+      <button class="btn primary" id="ff-start" type="button">Start</button>
+      <button class="btn" id="ff-stop" type="button">Stop</button>
+      <button class="btn" id="ff-reset" type="button">Reset</button>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Station</th><th>Target</th><th class="center">Round 1</th><th class="center">Round 2</th><th class="center">Round 3</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Station">Stair climb</td>
+          <td data-label="Target">3 min with 25 lb pack</td>
+          <td class="center" data-label="Round 1"><input type="checkbox" data-round="1" aria-label="Stair climb round 1"></td>
+          <td class="center" data-label="Round 2"><input type="checkbox" data-round="2" aria-label="Stair climb round 2"></td>
+          <td class="center" data-label="Round 3"><input type="checkbox" data-round="3" aria-label="Stair climb round 3"></td>
+        </tr>
+        <tr>
+          <td data-label="Station">Farmer carry</td>
+          <td data-label="Target">50 yd, heavy dumbbells</td>
+          <td class="center" data-label="Round 1"><input type="checkbox" data-round="1" aria-label="Farmer carry round 1"></td>
+          <td class="center" data-label="Round 2"><input type="checkbox" data-round="2" aria-label="Farmer carry round 2"></td>
+          <td class="center" data-label="Round 3"><input type="checkbox" data-round="3" aria-label="Farmer carry round 3"></td>
+        </tr>
+        <tr>
+          <td data-label="Station">Backward drag</td>
+          <td data-label="Target">30 yd, loaded bag or partner</td>
+          <td class="center" data-label="Round 1"><input type="checkbox" data-round="1" aria-label="Backward drag round 1"></td>
+          <td class="center" data-label="Round 2"><input type="checkbox" data-round="2" aria-label="Backward drag round 2"></td>
+          <td class="center" data-label="Round 3"><input type="checkbox" data-round="3" aria-label="Backward drag round 3"></td>
+        </tr>
+        <tr>
+          <td data-label="Station">Pull-ups or pulldowns</td>
+          <td data-label="Target">Max reps</td>
+          <td class="center" data-label="Round 1"><input type="checkbox" data-round="1" aria-label="Pull-ups round 1"></td>
+          <td class="center" data-label="Round 2"><input type="checkbox" data-round="2" aria-label="Pull-ups round 2"></td>
+          <td class="center" data-label="Round 3"><input type="checkbox" data-round="3" aria-label="Pull-ups round 3"></td>
+        </tr>
+        <tr>
+          <td data-label="Station">Rower</td>
+          <td data-label="Target">250 m</td>
+          <td class="center" data-label="Round 1"><input type="checkbox" data-round="1" aria-label="Rower round 1"></td>
+          <td class="center" data-label="Round 2"><input type="checkbox" data-round="2" aria-label="Rower round 2"></td>
+          <td class="center" data-label="Round 3"><input type="checkbox" data-round="3" aria-label="Rower round 3"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box">
+    <div class="row">
+      <label class="row" style="color: var(--muted); font-size: 0.9rem;">Total minutes (if you timed it elsewhere)
+        <input class="txt" type="number" id="ff-manual" min="1" max="300" step="0.5" placeholder="e.g. 14">
+      </label>
+    </div>
+    <div class="row" style="margin-top: 0.8rem;">
+      <input class="txt" type="text" id="ff-notes" placeholder="Notes: weights used, how it felt" style="flex: 1; min-width: 220px;">
+      <button class="btn primary" id="ff-save" type="button">Save run</button>
+    </div>
+    <div class="status" id="ff-status" style="margin-top: 0.6rem;"></div>
+  </div>
+
+  <h2>Saved runs</h2>
+  <ul class="log" id="ff-log"></ul>
+</main>
+
+<footer>
+  <div class="container">
+    <p><strong>Disclaimer:</strong> This is general training information. Confirm the exact test standard, weights, and distances with your department's training officer.</p>
+  </div>
+</footer>
+
+<script>window.SITE_CONFIG = { appName: 'Firefighter Job Circuit', manifest: 'manifest.json', todayMap: {}, progression: false };</script>
+<script src="site-tools.js"></script>
+<script>
+(function () {
+  const KEY = 'hsp-firefighter-log';
+  const clock = document.getElementById('ff-clock');
+  let startedAt = 0;
+  let elapsed = 0;
+  let timer = null;
+
+  function fmt(seconds) {
+    const s = Math.round(seconds);
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const sec = s % 60;
+    const p = n => String(n).padStart(2, '0');
+    return h ? `${h}:${p(m)}:${p(sec)}` : `${p(m)}:${p(sec)}`;
+  }
+
+  function tick() {
+    elapsed = (Date.now() - startedAt) / 1000;
+    clock.textContent = fmt(elapsed);
+  }
+
+  document.getElementById('ff-start').addEventListener('click', () => {
+    if (timer) return;
+    startedAt = Date.now() - elapsed * 1000;
+    tick();
+    timer = setInterval(tick, 1000);
+  });
+
+  document.getElementById('ff-stop').addEventListener('click', () => {
+    if (timer) { clearInterval(timer); timer = null; tick(); }
+  });
+
+  document.getElementById('ff-reset').addEventListener('click', () => {
+    if (timer) { clearInterval(timer); timer = null; }
+    elapsed = 0;
+    clock.textContent = '00:00';
+  });
+
+  function read() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+    catch (e) { return []; }
+  }
+
+  function write(value) {
+    try { localStorage.setItem(KEY, JSON.stringify(value)); }
+    catch (e) { alert('Could not save. Your browser may be blocking local storage.'); }
+  }
+
+  function esc(value) {
+    const d = document.createElement('div');
+    d.textContent = value;
+    return d.innerHTML;
+  }
+
+  function render() {
+    const runs = read().sort((a, b) => b.date.localeCompare(a.date));
+    const list = document.getElementById('ff-log');
+    if (!runs.length) {
+      list.innerHTML = '<li style="background:none;color:var(--muted);">No runs saved yet.</li>';
+      return;
+    }
+    list.innerHTML = runs.map(r => `
+      <li>
+        <span>${esc(r.date)} · ${r.seconds ? fmt(r.seconds) : 'no time'} · ${r.done}/${r.total} stations checked${r.notes ? ' · ' + esc(r.notes) : ''}</span>
+        <button class="btn danger" type="button" data-id="${r.id}">Delete</button>
+      </li>`).join('');
+  }
+
+  document.getElementById('ff-log').addEventListener('click', e => {
+    const id = e.target.getAttribute('data-id');
+    if (!id) return;
+    write(read().filter(r => r.id !== id));
+    render();
+  });
+
+  document.getElementById('ff-save').addEventListener('click', () => {
+    const boxes = Array.from(document.querySelectorAll('input[data-round]'));
+    const done = boxes.filter(b => b.checked).length;
+    const manual = parseFloat(document.getElementById('ff-manual').value);
+    const seconds = !isNaN(manual) && manual > 0 ? Math.round(manual * 60) : Math.round(elapsed);
+    const status = document.getElementById('ff-status');
+
+    if (!seconds && !done) {
+      status.textContent = 'Start the timer, enter a time, or check off a station first.';
+      return;
+    }
+
+    const runs = read();
+    runs.push({
+      id: String(Date.now()),
+      date: new Date().toISOString().slice(0, 10),
+      seconds,
+      done,
+      total: boxes.length,
+      notes: document.getElementById('ff-notes').value.trim()
+    });
+    write(runs);
+
+    boxes.forEach(b => { b.checked = false; });
+    document.getElementById('ff-manual').value = '';
+    document.getElementById('ff-notes').value = '';
+    if (timer) { clearInterval(timer); timer = null; }
+    elapsed = 0;
+    clock.textContent = '00:00';
+    status.textContent = 'Run saved.';
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

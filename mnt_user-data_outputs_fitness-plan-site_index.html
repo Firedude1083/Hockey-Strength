@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A beginner-friendly fitness and weight-loss program with gym workouts, a simple nutrition plan, and progress tracking.">
+  <title>Get Fit Program</title>
+  <style>
+    :root {
+      --bg: #0c1210;
+      --surface: #141e1a;
+      --surface-2: #1b2823;
+      --border: #2a3c35;
+      --text: #ecf4f0;
+      --muted: #9fb3aa;
+      --accent: #3ddc97;
+      --accent-2: #ffb86b;
+      --radius: 12px;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    h1, h2, h3 { line-height: 1.25; font-weight: 700; }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 0.5rem; }
+    h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+    p { color: var(--muted); }
+    section { padding: 4.5rem 0; }
+    .container { width: min(1040px, 92%); margin: 0 auto; }
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+    .section-intro { max-width: 680px; margin-bottom: 2rem; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(12, 18, 16, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { font-weight: 800; color: var(--text); text-decoration: none; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 1.4rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+    .nav-links a:hover { color: var(--text); }
+    @media (max-width: 720px) { .nav-links { display: none; } }
+
+    /* Hero */
+    .hero {
+      padding: 6rem 0 5rem;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(61, 220, 151, 0.16), transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba(255, 184, 107, 0.10), transparent 40%),
+        var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin-bottom: 1rem; }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero p.lead { font-size: 1.15rem; max-width: 620px; margin-bottom: 2rem; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #062015;
+      padding: 0.8rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .btn:hover { filter: brightness(1.08); }
+
+    /* Cards and grids */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+    }
+    .card strong { display: block; color: var(--text); margin-bottom: 0.3rem; }
+    .card span { color: var(--muted); font-size: 0.95rem; }
+
+    /* Tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .tab {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.92rem;
+    }
+    .tab[aria-selected="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #062015;
+      font-weight: 700;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem 1rem;
+      margin-bottom: 1rem;
+    }
+    .focus { color: var(--accent-2); font-weight: 600; font-size: 0.95rem; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    th, td {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    td { color: var(--muted); }
+    td:first-child { color: var(--text); font-weight: 600; }
+    td.machine { color: var(--accent); font-weight: 600; }
+    td.done-cell { text-align: center; }
+    tr:last-child td { border-bottom: none; }
+    td input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); cursor: pointer; }
+    td input.txt { width: 100%; min-width: 140px; }
+
+    /* Callouts and rest day */
+    .callout {
+      border-left: 4px solid var(--accent-2);
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .callout h3 { color: var(--accent-2); }
+    .callout ul { margin: 0.4rem 0 0 1.2rem; color: var(--muted); }
+    .callout li { margin-bottom: 0.35rem; }
+    .rest-card {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    /* Nutrition */
+    .meal-list { list-style: none; display: grid; gap: 0.8rem; }
+    .meal-list li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .meal-list .meal-name { color: var(--text); font-weight: 700; }
+    .meal-list .meal-desc { color: var(--muted); font-size: 0.95rem; flex-basis: 100%; }
+    .meal-list .meal-macros { color: var(--accent); font-size: 0.85rem; font-weight: 600; }
+
+    /* Tracker */
+    .tracker {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+    }
+    .tracker-form { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: end; margin-bottom: 1rem; }
+    .tracker-form label { display: grid; gap: 0.3rem; color: var(--muted); font-size: 0.85rem; }
+    .txt {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.5rem 0.6rem;
+      font: inherit;
+      font-size: 0.95rem;
+    }
+    .btn-sm {
+      background: var(--accent);
+      color: #062015;
+      border: none;
+      border-radius: 8px;
+      padding: 0.55rem 1rem;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+    }
+    .btn-sm.ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+    .btn-sm.danger { background: transparent; color: #ff8a8a; border: 1px solid #5a2b2b; font-weight: 600; }
+    .stat-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+    .stat-row div {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      min-width: 150px;
+    }
+    .stat-row strong { display: block; font-size: 1.4rem; color: var(--text); }
+    .stat-row span { color: var(--muted); font-size: 0.85rem; }
+    .status { color: var(--accent-2); font-size: 0.9rem; margin-top: 0.6rem; }
+    .empty { color: var(--muted); font-size: 0.95rem; }
+    .log-list { list-style: none; margin-top: 1rem; display: grid; gap: 0.5rem; }
+    .log-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface-2);
+      border-radius: 8px;
+      padding: 0.6rem 0.9rem;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    /* FAQ */
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+      margin-bottom: 0.7rem;
+    }
+    summary { cursor: pointer; font-weight: 600; color: var(--text); }
+    details p { margin-top: 0.6rem; font-size: 0.97rem; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="container nav" aria-label="Main navigation">
+    <a href="#top" class="brand">Get<span>Fit</span></a>
+    <ul class="nav-links">
+      <li><a href="#goals">Goals</a></li>
+      <li><a href="#week">Week</a></li>
+      <li><a href="#workouts">Workouts</a></li>
+      <li><a href="#nutrition">Nutrition</a></li>
+      <li><a href="#tracker">Tracker</a></li>
+      <li><a href="#meals">Meals</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">Strength · Energy · Sustainable weight loss</p>
+      <h1>Feel stronger, move easier, <em>one week at a time.</em></h1>
+      <p class="lead">A gentle, progressive program with gym workouts she can do on her own, a simple eating plan, and tracking that shows how far she has come.</p>
+      <a href="#week" class="btn">See the weekly plan</a>
+    </div>
+  </section>
+
+  <!-- Goals -->
+  <section id="goals">
+    <div class="container">
+      <p class="eyebrow">Starting Point</p>
+      <h2>Realistic goals</h2>
+      <p class="section-intro">Healthy weight loss is usually about 0.5 to 1 lb per week. Strength and energy often improve within the first 2 to 4 weeks, even before the scale moves.</p>
+      <div class="grid">
+        <div class="card"><strong>Week 1–4</strong><span>Learn the movements, build the habit of 3 workouts per week, and walk daily.</span></div>
+        <div class="card"><strong>Week 5–8</strong><span>Add weight or reps on each exercise and aim for steady, measured weight loss.</span></div>
+        <div class="card"><strong>Week 9–12</strong><span>Build confidence on the rower and treadmill, and retest your baseline numbers.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Weekly plan -->
+  <section id="week" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <p class="eyebrow">The Week</p>
+      <h2>Three strength days, daily movement</h2>
+      <p class="section-intro">Rest between strength days, and walk on the other days. Consistency matters more than intensity in the first month.</p>
+      <div class="grid">
+        <div class="card"><strong>Mon: Full-Body A</strong><span>Leg press, machine chest press, lat pulldown</span></div>
+        <div class="card"><strong>Tue: Walk + Core</strong><span>30-minute walk, plus 10 minutes of core work</span></div>
+        <div class="card"><strong>Wed: Cardio</strong><span>Rower and treadmill intervals, easy pace</span></div>
+        <div class="card"><strong>Thu: Full-Body B</strong><span>Goblet squat, rows, glute bridge</span></div>
+        <div class="card"><strong>Fri: Walk</strong><span>30-minute walk at a comfortable pace</span></div>
+        <div class="card"><strong>Sat: Full-Body C</strong><span>Leg press, dumbbell press, cable or band row</span></div>
+        <div class="card"><strong>Sun: Rest</strong><span>Stretch, relax, and sleep well</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workouts -->
+  <section id="workouts">
+    <div class="container">
+      <p class="eyebrow">Workouts</p>
+      <h2>Machines, sets, and reps</h2>
+      <p class="section-intro">Start with light weights, and stop each set when you have about 2 to 3 reps left in the tank. Add a little weight when you can finish every set with good form. Warm up for 5 to 10 minutes on the rower or treadmill first.</p>
+
+      <div class="tabs" role="tablist" aria-label="Workout days">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="w-a" data-target="w-a">Full-Body A</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="w-cardio" data-target="w-cardio">Cardio</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="w-b" data-target="w-b">Full-Body B</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="w-c" data-target="w-c">Full-Body C</button>
+      </div>
+
+      <!-- Full-Body A -->
+      <div class="panel active" id="w-a" role="tabpanel">
+        <div class="panel-head">
+          <h3>Monday: Full-Body A</h3>
+          <span class="focus">Focus: leg strength and upper-body pull</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Done</th><th>Exercise</th><th>Machine</th><th>Sets × Reps</th><th>Setup and cues</th><th>What I did</th></tr></thead>
+            <tbody>
+              <tr><td class="done-cell"></td><td>Warm-up</td><td class="machine">Rower or treadmill</td><td>5–10 min</td><td>Easy pace, you should be able to talk.</td><td></td></tr>
+              <tr><td class="done-cell"></td><td>Leg press</td><td class="machine">Leg press</td><td>3 × 10–12</td><td>Feet hip-width on the platform. Lower until your knees reach about 90 degrees, then press. Don't lock out your knees.</td><td></td></tr>
+              <tr><td class="done-cell"></td><td>Machine chest press</td><td class="machine">Chest press machine</td><td>3 × 10–12</td><td>Set the seat so handles are at mid-chest. Press forward, control the return.</td><td></td></tr>
+              <tr><td class="done-cell"></td><td>Lat pulldown</td><td class="machine">Lat pulldown</td><td>3 × 10–12</td><td>Thighs locked under the pad. Pull the bar to upper chest, squeeze the shoulder blades down.</td><td></td></tr>
+              <tr><td class="done-cell"></td><td>Seated leg curl</td><td class="machine">Leg curl machine</td><td>2 × 12</td><td>Keep hips down on the seat. Curl smoothly, pause briefly at the bottom.</td><td></td></tr>
+              <tr><td class="done-cell"></td><td>Plank</td><td class="machine">Floor</td><td>2 × 20–30 sec</td><td>Straight line from head to heels. Stop if your lower back sags.</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Cardio -->
+      <div class="panel" id="w-cardio" role="tabpanel">
+        <div class="panel-head">
+          <h3>Wednesday: Cardio</h3>
+          <span class="focus">Focus: heart health and endurance</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Done</th><th>Exercise</th><th>Machine</th><th>Sets × Reps</th><th>Setup and cues</th><th>What I did</th></tr></thead>
+            <tbody>
+              <tr><td class="done-cell"></td><td>Rower intervals</td><td class="machine">Rowing machine</td><td>5 × 1 min hard, 2 min easy</td><td>Hard means you can speak only in short phrases. Drive with legs first, then pull with the arms.</td><td></td></tr>
+              <tr><td class="done-cell"></td><td>Incline walk</td><td class="machine">Treadmill</td><td>20 min</td><td>3–3.5 mph, 2–5% incline. Stand tall, short comfortable steps.</td><td></td></tr>
+              <tr><td class="done-cell"></td><td>Cool-down</td><td class="machine">Treadmill</td><td>5 min</td><td>Slow walk, then stretch the calves and hamstrings.</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Full-Body B -->
+      <div class="panel" id="w-b" role="tabpanel">
+        <div class="panel-head">
+          <h3>Thursday: Full-Body B</h3>
+          <span class="focus">Focus: squat, hinge, and rowing strength</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Done</th><th>Exercise</th><th>Machine</th><th>Sets × Reps</th><th>Setup and cues</th><th>What I did</th></tr></thead>
+            <tbody>
+              <tr><td class="done-cell"></td><td>Warm-up</td><td class="machine">Rower</td><td>5 min</td><td>Easy pace.</td><td></td></tr>
+              <tr><td class="done-cell"></td><td>Goblet squat</td><td class="machine">Dumbbell, rack height</td><td>3 × 10</td><td>Hold the dumbbell at chest height. Sit between your heels, keep your chest up.</td><td></td></tr>
+              <tr><td class="done-cell"></td><td>Seated cable or machine row</td><td class="machine">Seated row machine</td><td>3 × 10–12</td><td>Chest tall, pull the handles to your midsection, squeeze your shoulder blades.</td><td></td></tr>
+              <tr><td class="done-cell"></td><td>Glute bridge</td><td class="machine">Floor or bench</td><td>3 × 12</td><td>Shoulders on the bench, drive hips up, squeeze the glutes for 1 second.</td><td></td></tr>
+              <tr><td class="done-cell"></td><td>Dead bug</td><td class="machine">Floor</td><td>2 × 8 per side</td><td>Lower back pressed to the floor, move slowly, breathe out as you extend.</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Full-Body C -->
+      <div class="panel" id="w-c" role="tabpanel">
+        <div class="panel-head">
+          <h3>Saturday: Full-Body C</h3>
+          <span class="focus">Focus: total-body strength and balance</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Done</th><th>Exercise</th><th>Machine</th><th>Sets × Reps</th><th>Setup and cues</th><th>What I did</th></tr></thead>
+            <tbody>
+              <tr><td class="done-cell"></td><td>Warm-up</td><td class="machine">Treadmill</td><td>5 min</td><td>Brisk walk.</td><td></td></tr>
+              <tr><td class="done-cell"></td><td>Leg press</td><td class="machine">Leg press</td><td>3 × 12</td><td>Same setup as Monday. Slightly lighter if it feels tough.</td><td></td></tr>
+              <tr><td class="done-cell"></td><td>Dumbbell chest press</td><td class="machine">Flat bench + dumbbells</td><td>3 × 10</td><td>Feet flat, shoulder blades pinched, lower slowly.</td><td></td></tr>
+              <tr><td class="done-cell"></td><td>Band or cable pull-down</td><td class="machine">Cable or resistance band</td><td>3 × 12</td><td>Pull toward the chest, elbows down and back.</td><td></td></tr>
+              <tr><td class="done-cell"></td><td>Standing calf raise</td><td class="machine">Calf raise or step</td><td>2 × 15</td><td>Pause at the top, lower with control.</td><td></td></tr>
+              <tr><td class="done-cell"></td><td>Bird dog</td><td class="machine">Floor</td><td>2 × 8 per side</td><td>Extend the opposite arm and leg slowly, keep the hips level.</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="callout">
+        <h3>Progression</h3>
+        <ul>
+          <li>Once you finish every set with good form, add 2.5 to 5 lb, or the next machine setting.</li>
+          <li>If a set feels too hard to keep form, drop the weight for the next set.</li>
+          <li>Pain in a joint (not muscle fatigue) means stop and rest, and reduce the load next session.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nutrition -->
+  <section id="nutrition" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <p class="eyebrow">Nutrition</p>
+      <h2>Simple eating for steady loss</h2>
+      <p class="section-intro">Starting targets for a 130 lb woman aiming for gradual weight loss. Calories are a starting point. If she is losing more than about 1.5 lb per week or feels constantly exhausted, eat a bit more. If progress stalls for 3 weeks, reduce by about 100 calories.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Target</th><th>Daily amount</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Calories</td><td>~1,400–1,600 kcal</td><td>Modest deficit. Do not go below 1,200 kcal without medical supervision.</td></tr>
+            <tr><td>Protein</td><td>~100–110 g</td><td>Spread across 3 to 4 meals to help fullness and muscle retention.</td></tr>
+            <tr><td>Carbohydrates</td><td>~130–150 g</td><td>Focus on whole grains, fruit, and vegetables.</td></tr>
+            <tr><td>Fat</td><td>~45–55 g</td><td>Use olive oil, nuts, avocado, and fish.</td></tr>
+            <tr><td>Fiber</td><td>25+ g</td><td>Helps with fullness and digestion.</td></tr>
+            <tr><td>Water</td><td>2.2–2.7 L</td><td>More on workout days and hot weather.</td></tr>
+            <tr><td>Steps</td><td>7,000–9,000 per day</td><td>Build up gradually from her current level.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top: 2rem;">Sample day (~1,500 kcal, ~105 g protein)</h3>
+      <ul class="meal-list">
+        <li>
+          <span class="meal-name">Breakfast</span>
+          <span class="meal-macros">~350 kcal · 25 g protein</span>
+          <span class="meal-desc">2 eggs and 1 cup egg whites scrambled with spinach, one slice whole-grain toast, and a piece of fruit.</span>
+        </li>
+        <li>
+          <span class="meal-name">Lunch</span>
+          <span class="meal-macros">~450 kcal · 35 g protein</span>
+          <span class="meal-desc">5 oz grilled chicken, a large salad with vegetables, half a cup of quinoa or brown rice, and a light vinaigrette.</span>
+        </li>
+        <li>
+          <span class="meal-name">Snack</span>
+          <span class="meal-macros">~200 kcal · 15 g protein</span>
+          <span class="meal-desc">1 cup Greek yogurt with berries, or a string cheese and an apple.</span>
+        </li>
+        <li>
+          <span class="meal-name">Dinner</span>
+          <span class="meal-macros">~450 kcal · 30 g protein</span>
+          <span class="meal-desc">5 oz salmon or lean turkey, a cup of roasted vegetables, and half a cup of potatoes or rice.</span>
+        </li>
+      </ul>
+
+      <div class="callout">
+        <h3>Habits that help most</h3>
+        <ul>
+          <li>Fill half the plate with vegetables at lunch and dinner.</li>
+          <li>Eat protein at every meal, and keep sugary drinks to a minimum.</li>
+          <li>Weigh or measure portions for the first two weeks so you learn what a serving looks like.</li>
+          <li>Plan the next day's meals in the evening to avoid unplanned snacking.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tracker -->
+  <section id="tracker">
+    <div class="container">
+      <p class="eyebrow">Progress</p>
+      <h2>Track your progress</h2>
+      <p class="section-intro">Weigh in once a week, at the same time of day, and log your workouts. Entries are saved in this browser only.</p>
+
+      <div class="table-wrap" style="margin-bottom: 1.5rem;">
+        <table>
+          <thead><tr><th>Checkpoint</th><th>When</th><th>What to look at</th></tr></thead>
+          <tbody>
+            <tr><td>Baseline</td><td>Day 1, before starting</td><td>Starting weight and waist measurement.</td></tr>
+            <tr><td>Check 1</td><td>Week 2</td><td>Early trend. Water weight can swing a lot.</td></tr>
+            <tr><td>Check 2</td><td>Week 4</td><td>Compare with baseline. Adjust food if the trend is flat.</td></tr>
+            <tr><td>Check 3</td><td>Week 8</td><td>Re-test strength and waist.</td></tr>
+            <tr><td>Check 4</td><td>Week 12</td><td>Full re-test and goal review.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="section-intro" style="margin-bottom: 1.5rem;">Weigh first thing in the morning, after the bathroom and before eating, on the same scale. Judge progress by the trend over weeks, not one day.</p>
+
+      <div class="tracker">
+        <div class="stat-row">
+          <div><strong id="stat-weight">--</strong><span>Latest weight (lb)</span></div>
+          <div><strong id="stat-change">--</strong><span>Change since first entry</span></div>
+          <div><strong id="stat-workouts">0</strong><span>Workouts logged</span></div>
+        </div>
+
+        <form id="weight-form" class="tracker-form">
+          <label>Date
+            <input class="txt" type="date" id="weight-date" required>
+          </label>
+          <label>Weight (lb)
+            <input class="txt" type="number" id="weight-value" min="50" max="400" step="0.1" placeholder="e.g. 130" required>
+          </label>
+          <label>Waist (in, optional)
+            <input class="txt" type="number" id="waist-value" min="10" max="80" step="0.25" placeholder="e.g. 32">
+          </label>
+          <button class="btn-sm" type="submit">Add weigh-in</button>
+        </form>
+        <div id="weight-status" class="status"></div>
+        <div id="weight-list"></div>
+
+        <form id="workout-form" class="tracker-form" style="margin-top: 1.5rem;">
+          <label>Date
+            <input class="txt" type="date" id="workout-date" required>
+          </label>
+          <label>Workout
+            <select class="txt" id="workout-type">
+              <option>Full-Body A</option>
+              <option>Cardio</option>
+              <option>Full-Body B</option>
+              <option>Full-Body C</option>
+              <option>Walk</option>
+            </select>
+          </label>
+          <label>Minutes
+            <input class="txt" type="number" id="workout-minutes" min="1" max="300" step="1" placeholder="e.g. 45">
+          </label>
+          <label style="flex: 1; min-width: 200px;">How it felt
+            <input class="txt" type="text" id="workout-notes" placeholder="e.g. Added 5 lb to leg press">
+          </label>
+          <button class="btn-sm" type="submit">Log workout</button>
+        </form>
+        <div id="workout-status" class="status"></div>
+        <ul id="workout-list" class="log-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Meal plan and snacks -->
+  <section id="meals">
+    <div class="container">
+      <p class="eyebrow">Meal Plan</p>
+      <h2>7-day meal plan</h2>
+      <p class="section-intro">About 1,500 kcal and 105 g protein per day. Measure proteins and oils for the first two weeks, then use the same portions as a habit. If she's losing faster than 1.5 lb per week or feels worn out, add a small snack.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Day</th><th>Breakfast (~350)</th><th>Lunch (~450)</th><th>Dinner (~450)</th><th>Snack (~200)</th></tr></thead>
+          <tbody>
+            <tr><td>Mon</td><td>2 eggs + 1 cup egg whites, spinach, 1 slice whole-grain toast</td><td>5 oz grilled chicken, large salad, 1/2 cup quinoa</td><td>5 oz salmon, 1 cup roasted vegetables, 1/2 cup potatoes</td><td>1 cup Greek yogurt with berries</td></tr>
+            <tr><td>Tue</td><td>1 cup Greek yogurt, 1/3 cup oats, berries</td><td>5 oz lean turkey wrap (whole-wheat), salad, apple</td><td>5 oz lean beef stir-fry, 1 cup vegetables, 1/2 cup brown rice</td><td>String cheese and an apple</td></tr>
+            <tr><td>Wed</td><td>2 eggs + 1 cup egg whites, 1 slice toast, orange</td><td>Chicken and black bean bowl, 1/2 cup rice, salsa</td><td>5 oz cod or tilapia, 1 cup green beans, 1/2 cup sweet potato</td><td>1/2 cup cottage cheese with peaches</td></tr>
+            <tr><td>Thu</td><td>Overnight oats: 1/3 cup oats, 1 cup milk, chia, berries</td><td>Tuna salad (1 can), whole-grain crackers, cucumber, tomato</td><td>5 oz chicken breast, roasted vegetables, 1/2 cup quinoa</td><td>1 hard-boiled egg and 1 cup carrots</td></tr>
+            <tr><td>Fri</td><td>2 eggs scrambled with peppers and onions, 1 slice toast</td><td>Chicken Caesar salad (light dressing), 1 oz parmesan</td><td>5 oz lean ground turkey tacos, lettuce, salsa, 1 small tortilla</td><td>1 cup Greek yogurt with cinnamon</td></tr>
+            <tr><td>Sat</td><td>Veggie omelet (2 eggs + whites), 1/2 cup berries</td><td>Turkey and avocado whole-grain wrap, fruit</td><td>5 oz salmon, large salad, 1/2 cup brown rice</td><td>Handful of almonds (1 oz) and an apple</td></tr>
+            <tr><td>Sun</td><td>1 cup Greek yogurt, granola (1/4 cup), berries</td><td>Chicken and vegetable soup with 1 slice bread</td><td>5 oz lean steak, roasted vegetables, small baked potato</td><td>1 cup cottage cheese with cucumber</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top: 2.5rem;">Snacks</h3>
+      <p class="section-intro">Choose one per day to stay on target. Pre-portion them so you don't eat straight from the bag.</p>
+      <ul class="meal-list">
+        <li>
+          <span class="meal-name">Greek yogurt with berries</span>
+          <span class="meal-macros">~150 kcal · 15 g protein</span>
+          <span class="meal-desc">3/4 cup plain nonfat Greek yogurt, 1/2 cup berries.</span>
+        </li>
+        <li>
+          <span class="meal-name">String cheese and apple</span>
+          <span class="meal-macros">~180 kcal · 8 g protein</span>
+          <span class="meal-desc">1 part-skim string cheese and one medium apple.</span>
+        </li>
+        <li>
+          <span class="meal-name">Hard-boiled egg and carrots</span>
+          <span class="meal-macros">~120 kcal · 7 g protein</span>
+          <span class="meal-desc">1 egg and 1 cup baby carrots with hummus (2 tbsp).</span>
+        </li>
+        <li>
+          <span class="meal-name">Cottage cheese with peaches</span>
+          <span class="meal-macros">~160 kcal · 14 g protein</span>
+          <span class="meal-desc">1/2 cup low-fat cottage cheese, 1/2 cup sliced peaches, cinnamon.</span>
+        </li>
+        <li>
+          <span class="meal-name">Almonds and an apple</span>
+          <span class="meal-macros">~200 kcal · 5 g protein</span>
+          <span class="meal-desc">1 oz (about 23 almonds) with one apple. Keep the portion measured.</span>
+        </li>
+      </ul>
+
+      <div class="callout">
+        <h3>Shopping and prep tips</h3>
+        <ul>
+          <li>Cook proteins in batches on Sunday, and portion them into containers for the week.</li>
+          <li>Keep frozen vegetables and berries on hand so healthy sides are easy.</li>
+          <li>Drink water first when hungry, and use smaller plates.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <p class="eyebrow">FAQ</p>
+      <h2>Common questions</h2>
+      <p class="section-intro" style="margin-bottom: 1.5rem;">Answers to the questions most beginners ask.</p>
+
+      <details>
+        <summary>How fast will weight come off?</summary>
+        <p>A steady loss of about 0.5 to 1 lb per week is healthy and sustainable. The first week or two can show faster drops from water, and then the rate settles. Strength and energy often improve sooner than the scale changes.</p>
+      </details>
+      <details>
+        <summary>Do I need to do cardio to lose weight?</summary>
+        <p>Cardio helps heart health and endurance, and the walking adds up. Weight loss mostly comes from eating a moderate calorie deficit, so both matter. Strength training helps keep muscle while losing fat.</p>
+      </details>
+      <details>
+        <summary>What if I'm sore after the first workouts?</summary>
+        <p>Mild soreness for a day or two is normal in the first few weeks. Walking, light movement, and good sleep help. Sharp joint pain, swelling, or pain that doesn't ease should be checked by a doctor.</p>
+      </details>
+      <details>
+        <summary>When should she see a doctor first?</summary>
+        <p>Before starting, check with a doctor if she has a heart, joint, blood pressure, or thyroid condition, takes medication, is pregnant or might be, or has not exercised in a long time. Stop any exercise that causes chest pain, dizziness, or unusual shortness of breath.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p><strong>Disclaimer:</strong> This plan is general fitness and nutrition information, not medical advice. Check with a doctor or registered dietitian before starting a new exercise or weight-loss plan.</p>
+    <p>&copy; <span id="year"></span> Get Fit Program</p>
+  </div>
+</footer>
+
+<script>
+  // Workout tabs
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.setAttribute('aria-selected', 'true');
+      document.getElementById(tab.dataset.target).classList.add('active');
+    });
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Progress tracking (stored in this browser with localStorage)
+  const KEYS = { weights: 'getfit-weights', workouts: 'getfit-workouts' };
+
+  function load(key) {
+    try { return JSON.parse(localStorage.getItem(key)) || []; }
+    catch (e) { return []; }
+  }
+  function store(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); }
+    catch (e) { alert('Could not save. Your browser may be blocking local storage.'); }
+  }
+  function esc(value) {
+    const d = document.createElement('div');
+    d.textContent = value;
+    return d.innerHTML;
+  }
+
+  const todayISO = () => new Date().toISOString().slice(0, 10);
+  document.getElementById('weight-date').value = todayISO();
+  document.getElementById('workout-date').value = todayISO();
+
+  function renderWeights() {
+    const entries = load(KEYS.weights).sort((a, b) => a.date.localeCompare(b.date));
+    const list = document.getElementById('weight-list');
+    const latest = document.getElementById('stat-weight');
+    const change = document.getElementById('stat-change');
+
+    if (!entries.length) {
+      latest.textContent = '--';
+      change.textContent = '--';
+      list.innerHTML = '<p class="empty">No weigh-ins yet. Add one above to start tracking.</p>';
+      return;
+    }
+
+    const first = entries[0].weight;
+    const last = entries[entries.length - 1].weight;
+    latest.textContent = last.toFixed(1);
+    const diff = last - first;
+    change.textContent = (diff > 0 ? '+' : '') + diff.toFixed(1);
+
+    list.innerHTML = '<ul class="log-list">' + entries.slice().reverse().map(e => `
+      <li>
+        <span>${esc(e.date)} · ${e.weight.toFixed(1)} lb${e.waist ? ` · waist ${e.waist.toFixed(2)} in` : ''}</span>
+        <button class="btn-sm danger" type="button" data-del-weight="${e.id}">Delete</button>
+      </li>`).join('') + '</ul>';
+  }
+
+  function renderWorkouts() {
+    const entries = load(KEYS.workouts).sort((a, b) => b.date.localeCompare(a.date));
+    document.getElementById('stat-workouts').textContent = entries.length;
+    const list = document.getElementById('workout-list');
+    if (!entries.length) {
+      list.innerHTML = '<li class="empty" style="background:none;">No workouts logged yet.</li>';
+      return;
+    }
+    list.innerHTML = entries.map(e => `
+      <li>
+        <span>${esc(e.date)} · ${esc(e.type)}${e.minutes ? ` · ${e.minutes} min` : ''}${e.notes ? ` · ${esc(e.notes)}` : ''}</span>
+        <button class="btn-sm danger" type="button" data-del-workout="${e.id}">Delete</button>
+      </li>`).join('');
+  }
+
+  document.getElementById('weight-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const weight = parseFloat(document.getElementById('weight-value').value);
+    const waist = parseFloat(document.getElementById('waist-value').value);
+    const date = document.getElementById('weight-date').value;
+    if (!date || isNaN(weight)) return;
+    const entries = load(KEYS.weights);
+    entries.push({ id: String(Date.now()), date, weight, waist: isNaN(waist) ? null : waist });
+    store(KEYS.weights, entries);
+    document.getElementById('weight-value').value = '';
+    document.getElementById('waist-value').value = '';
+    document.getElementById('weight-status').textContent = 'Weigh-in saved.';
+    renderWeights();
+  });
+
+  document.getElementById('workout-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const date = document.getElementById('workout-date').value;
+    const type = document.getElementById('workout-type').value;
+    const minutes = parseInt(document.getElementById('workout-minutes').value, 10);
+    const notes = document.getElementById('workout-notes').value.trim();
+    if (!date) return;
+    const entries = load(KEYS.workouts);
+    entries.push({ id: String(Date.now()), date, type, minutes: isNaN(minutes) ? null : minutes, notes });
+    store(KEYS.workouts, entries);
+    document.getElementById('workout-minutes').value = '';
+    document.getElementById('workout-notes').value = '';
+    document.getElementById('workout-status').textContent = 'Workout logged.';
+    renderWorkouts();
+  });
+
+  document.getElementById('weight-list').addEventListener('click', e => {
+    const id = e.target.getAttribute('data-del-weight');
+    if (!id) return;
+    store(KEYS.weights, load(KEYS.weights).filter(x => x.id !== id));
+    renderWeights();
+  });
+
+  document.getElementById('workout-list').addEventListener('click', e => {
+    const id = e.target.getAttribute('data-del-workout');
+    if (!id) return;
+    store(KEYS.workouts, load(KEYS.workouts).filter(x => x.id !== id));
+    renderWorkouts();
+  });
+
+  renderWeights();
+  renderWorkouts();
+</script>
+
+<script>
+  window.SITE_CONFIG = {
+    appName: 'Get Fit Program',
+    manifest: 'manifest.json',
+    weightKey: 'getfit-weights',
+    chartAnchor: 'weight-list',
+    todayMap: { 1: 'w-a', 3: 'w-cardio', 4: 'w-b', 6: 'w-c' },
+    progression: false
+  };
+</script>
+<script src="site-tools.js"></script>
+</body>
+</html>

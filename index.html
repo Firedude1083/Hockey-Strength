@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A 5-day strength, calisthenics, and conditioning program with machine-by-machine workouts and a high-protein meal plan for hockey players.">
+  <title>Hockey Strength &amp; Performance Program</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #131a22;
+      --surface-2: #1a232e;
+      --border: #263242;
+      --text: #e8edf3;
+      --muted: #97a4b5;
+      --accent: #2f9dff;
+      --accent-2: #ffb020;
+      --radius: 12px;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); }
+    h1, h2, h3 { line-height: 1.25; font-weight: 700; }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 0.5rem; }
+    h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+    p { color: var(--muted); }
+    section { padding: 4.5rem 0; }
+    .container { width: min(1080px, 92%); margin: 0 auto; }
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+    .section-intro { max-width: 680px; margin-bottom: 2rem; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 20, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .brand { font-weight: 800; color: var(--text); text-decoration: none; letter-spacing: 0.02em; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 1.4rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+    .nav-links a:hover { color: var(--text); }
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+    }
+
+    /* Hero */
+    .hero {
+      padding: 6rem 0 5rem;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(47, 157, 255, 0.18), transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba(255, 176, 32, 0.10), transparent 40%),
+        var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin-bottom: 1rem; }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero p.lead { font-size: 1.15rem; max-width: 640px; margin-bottom: 2rem; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-top: 2.5rem;
+      max-width: 760px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+    }
+    .stat strong { display: block; font-size: 1.6rem; color: var(--text); }
+    .stat span { color: var(--muted); font-size: 0.9rem; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #04111d;
+      padding: 0.8rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .btn:hover { filter: brightness(1.08); }
+
+    /* Week overview */
+    .week {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.7rem;
+    }
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+    .day-card small { color: var(--accent); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.72rem; }
+    .day-card strong { display: block; color: var(--text); margin: 0.3rem 0 0.2rem; }
+    .day-card span { color: var(--muted); font-size: 0.88rem; }
+
+    /* Workout tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .tab {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.92rem;
+    }
+    .tab[aria-selected="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #04111d;
+      font-weight: 700;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem 1rem;
+      margin-bottom: 1rem;
+    }
+    .focus { color: var(--accent-2); font-weight: 600; font-size: 0.95rem; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; }
+    th, td {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    td { color: var(--muted); }
+    td:first-child { color: var(--text); font-weight: 600; }
+    td.machine { color: var(--accent); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+
+    /* Callouts */
+    .callout {
+      border-left: 4px solid var(--accent-2);
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .callout h3 { color: var(--accent-2); }
+    .callout ul { margin: 0.4rem 0 0 1.2rem; color: var(--muted); }
+    .callout li { margin-bottom: 0.35rem; }
+
+    /* Rest day card */
+    .rest-card {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    /* Nutrition */
+    .meal-list { list-style: none; display: grid; gap: 0.8rem; }
+    .meal-list li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .meal-list .meal-name { color: var(--text); font-weight: 700; }
+    .meal-list .meal-desc { color: var(--muted); font-size: 0.95rem; flex-basis: 100%; }
+    .meal-list .meal-macros { color: var(--accent); font-size: 0.85rem; font-weight: 600; }
+
+    /* FAQ */
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+      margin-bottom: 0.7rem;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+    }
+    details p { margin-top: 0.6rem; font-size: 0.97rem; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer p { font-size: 0.88rem; margin-bottom: 0.5rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    /* Workout logging */
+    .log-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    .clock {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+      min-width: 110px;
+    }
+    .manual { display: flex; align-items: center; gap: 0.4rem; color: var(--muted); font-size: 0.9rem; }
+    .btn-sm {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.9rem;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.9rem;
+    }
+    .btn-sm.primary { background: var(--accent); border-color: var(--accent); color: #04111d; font-weight: 700; }
+    .btn-sm.danger { color: #ff7b7b; }
+    .txt {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.45rem 0.6rem;
+      font: inherit;
+      font-size: 0.9rem;
+    }
+    .log-bar input.txt[type="number"] { width: 90px; }
+    .log-bar textarea.txt { flex-basis: 100%; width: 100%; resize: vertical; }
+    .status { color: var(--accent-2); font-size: 0.9rem; }
+    td input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); cursor: pointer; }
+    td input.txt[type="text"] { width: 100%; min-width: 150px; }
+    td.done-cell { text-align: center; }
+
+    .history { margin-top: 2.5rem; }
+    .history-list { display: grid; gap: 0.8rem; margin-top: 1rem; }
+    .history-entry {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+    }
+    .history-entry header.h-top {
+      position: static;
+      background: none;
+      border: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      align-items: baseline;
+      margin-bottom: 0.4rem;
+    }
+    .history-entry h4 { color: var(--text); font-size: 1rem; }
+    .history-entry .meta { color: var(--muted); font-size: 0.88rem; }
+    .history-entry ul { list-style: none; margin-top: 0.5rem; }
+    .history-entry li { color: var(--muted); font-size: 0.92rem; margin-bottom: 0.2rem; }
+    .history-entry li.ok { color: var(--text); }
+    .history-entry .notes { margin-top: 0.5rem; font-style: italic; color: var(--muted); font-size: 0.92rem; }
+    .empty { color: var(--muted); font-size: 0.95rem; }
+
+    /* Cycling and weigh-ins */
+    .tracker-form { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: end; margin-bottom: 1rem; }
+    .tracker-form label { display: grid; gap: 0.3rem; color: var(--muted); font-size: 0.85rem; }
+    .tracker-form .wide { flex: 1; min-width: 200px; }
+    .txt[type="date"], .txt[type="number"], select.txt { min-width: 120px; }
+    .log-list { list-style: none; display: grid; gap: 0.5rem; margin-top: 0.5rem; }
+    .log-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface-2);
+      border-radius: 8px;
+      padding: 0.6rem 0.9rem;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+    .schedule-table td:first-child { color: var(--accent); }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="container nav" aria-label="Main navigation">
+    <a href="#top" class="brand">Hockey<span>Strength</span></a>
+    <ul class="nav-links">
+      <li><a href="#program">Week</a></li>
+      <li><a href="#workouts">Workouts</a></li>
+      <li><a href="#nutrition">Nutrition</a></li>
+      <li><a href="#hockey-fuel">Game Day</a></li>
+      <li><a href="#meals">Meals</a></li>
+      <li><a href="#cycling">Bike</a></li>
+      <li><a href="#weighins">Weigh-ins</a></li>
+      <li><a href="firefighter.html">Firefighter</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">Strength · Endurance · Hockey Performance</p>
+      <h1>Build the strength and <em>engine</em> hockey demands.</h1>
+      <p class="lead">A five-day program built around a power rack, leg press, rower, and treadmill. Every session lists the machine, sets, reps, and setup for each exercise.</p>
+      <a href="#workouts" class="btn">Go to daily workouts</a>
+      <div class="stats">
+        <div class="stat"><strong>5 days</strong><span>Training per week</span></div>
+        <div class="stat"><strong>~3,200 kcal</strong><span>Training-day target</span></div>
+        <div class="stat"><strong>~220 g</strong><span>Daily protein</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Week overview -->
+  <section id="program">
+    <div class="container">
+      <p class="eyebrow">The Week</p>
+      <h2>Weekly structure</h2>
+      <p class="section-intro">Lifting is split by movement pattern, with at least 48 hours between heavy lower-body days.</p>
+      <div class="week">
+        <div class="day-card"><small>Mon</small><strong>Lower Strength</strong><span>Power rack and leg press</span></div>
+        <div class="day-card"><small>Tue</small><strong>Upper Strength</strong><span>Bench, pull-ups, dips</span></div>
+        <div class="day-card"><small>Wed</small><strong>Conditioning</strong><span>Rower, treadmill, agility</span></div>
+        <div class="day-card"><small>Thu</small><strong>Mobility</strong><span>Easy row and stretching</span></div>
+        <div class="day-card"><small>Fri</small><strong>Lower Hypertrophy</strong><span>Leg press and single-leg work</span></div>
+        <div class="day-card"><small>Sat</small><strong>Upper + PT Circuit</strong><span>Muscle and work capacity</span></div>
+        <div class="day-card"><small>Sun</small><strong>Rest</strong><span>Or light on-ice practice</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workouts -->
+  <section id="workouts" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <p class="eyebrow">Daily Workouts</p>
+      <h2>Machines, sets, and reps</h2>
+      <p class="section-intro">Select a day. Each exercise lists the machine or station to use, the sets and reps, and how to set it up. Warm up for 10 to 12 minutes before every session.</p>
+
+      <div class="tabs" role="tablist" aria-label="Workout days">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="w-mon" data-target="w-mon">Mon</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="w-tue" data-target="w-tue">Tue</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="w-wed" data-target="w-wed">Wed</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="w-thu" data-target="w-thu">Thu</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="w-fri" data-target="w-fri">Fri</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="w-sat" data-target="w-sat">Sat</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="w-sun" data-target="w-sun">Sun</button>
+      </div>
+
+      <!-- Monday -->
+      <div class="panel active" id="w-mon" role="tabpanel">
+        <div class="panel-head">
+          <h3>Monday: Lower Strength</h3>
+          <span class="focus">Focus: heavy squat and hinge strength</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Exercise</th><th>Machine / Station</th><th>Sets × Reps</th><th>Setup and cues</th></tr></thead>
+            <tbody>
+              <tr><td>Warm-up</td><td class="machine">Rower</td><td>4 min easy</td><td>Steady pace, drive with legs first.</td></tr>
+              <tr><td>Back squat</td><td class="machine">Power rack</td><td>5 × 5 (RPE 8)</td><td>Safety pins set just below your lowest squat depth. Brace before each rep.</td></tr>
+              <tr><td>Romanian deadlift</td><td class="machine">Power rack (bar at hip height)</td><td>3 × 8</td><td>Hinge at the hips, keep the bar close, stop before the lower back rounds.</td></tr>
+              <tr><td>Leg press</td><td class="machine">Leg press</td><td>3 × 10–12</td><td>Feet shoulder-width, mid-platform. Lower until your hips begin to tuck, then press. Do not lock out the knees.</td></tr>
+              <tr><td>Bulgarian split squat</td><td class="machine">Flat bench + dumbbells</td><td>3 × 8 per leg</td><td>Rear foot on bench. Keep the front shin vertical and the torso upright.</td></tr>
+              <tr><td>Standing calf raise</td><td class="machine">Calf raise machine</td><td>3 × 12–15</td><td>Full stretch at the bottom, pause one second at the top.</td></tr>
+              <tr><td>Plank</td><td class="machine">Floor</td><td>3 × 45 sec</td><td>Ribs down, glutes tight, neutral spine.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tuesday -->
+      <div class="panel" id="w-tue" role="tabpanel">
+        <div class="panel-head">
+          <h3>Tuesday: Upper Strength + Calisthenics</h3>
+          <span class="focus">Focus: pressing strength and pulling capacity</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Exercise</th><th>Machine / Station</th><th>Sets × Reps</th><th>Setup and cues</th></tr></thead>
+            <tbody>
+              <tr><td>Warm-up</td><td class="machine">Rower</td><td>3 min easy</td><td>Light pace, then 1 light set of bench.</td></tr>
+              <tr><td>Bench press</td><td class="machine">Power rack + flat bench</td><td>5 × 5</td><td>J-hooks set just below chest height as safeties. Feet planted, shoulder blades pinched.</td></tr>
+              <tr><td>Pull-up (band-assisted or negative)</td><td class="machine">Power rack pull-up bar</td><td>4 × 5–6</td><td>Band loop under feet if needed. Lower for 3 seconds. Work toward strict reps.</td></tr>
+              <tr><td>Overhead press</td><td class="machine">Power rack (bar at shoulder height)</td><td>3 × 8</td><td>Bar starts at collarbone, press straight up, keep the ribs down.</td></tr>
+              <tr><td>Chest-supported row</td><td class="machine">Incline bench + dumbbells</td><td>3 × 8</td><td>Chest on the pad, pull elbows toward hips, squeeze the shoulder blades.</td></tr>
+              <tr><td>Push-up max reps</td><td class="machine">Floor</td><td>3 sets, 2 min rest</td><td>Full range, chest to the floor. Count reps, stop 2 reps short of form breakdown.</td></tr>
+              <tr><td>Hanging knee raise</td><td class="machine">Power rack pull-up bar</td><td>3 × 12</td><td>Control the swing, curl the pelvis up at the top.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Wednesday -->
+      <div class="panel" id="w-wed" role="tabpanel">
+        <div class="panel-head">
+          <h3>Wednesday: Conditioning + Hockey Agility</h3>
+          <span class="focus">Focus: aerobic engine and lateral quickness</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Exercise</th><th>Machine / Station</th><th>Sets × Reps</th><th>Setup and cues</th></tr></thead>
+            <tbody>
+              <tr><td>Rower intervals</td><td class="machine">Rowing machine</td><td>6 × 500 m</td><td>Hard but controlled pace. 90 sec easy rest between pieces. Target a steady split, don't sprint the first 100 m.</td></tr>
+              <tr><td>Incline walk</td><td class="machine">Treadmill</td><td>15 min</td><td>6–10% incline, 3.5–4 mph. Stay upright, short stride. Low impact.</td></tr>
+              <tr><td>Lateral bounds</td><td class="machine">Open floor</td><td>3 × 10 per side</td><td>Jump side to side, stick each landing for 2 seconds.</td></tr>
+              <tr><td>Skater hops</td><td class="machine">Open floor</td><td>3 × 10</td><td>Land on one foot, sweep the other behind you, stay low.</td></tr>
+              <tr><td>Ladder or cone drills</td><td class="machine">Open floor</td><td>10 min</td><td>Quick feet, short touches. Rest as needed between drills.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Thursday -->
+      <div class="panel" id="w-thu" role="tabpanel">
+        <div class="panel-head">
+          <h3>Thursday: Mobility and Recovery</h3>
+          <span class="focus">Focus: move well, recover, don't add fatigue</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Exercise</th><th>Machine / Station</th><th>Sets × Reps</th><th>Setup and cues</th></tr></thead>
+            <tbody>
+              <tr><td>Easy row</td><td class="machine">Rowing machine</td><td>20 min</td><td>Conversational pace, relaxed grip.</td></tr>
+              <tr><td>Hip flexor stretch</td><td class="machine">Floor or bench</td><td>2 × 45 sec per side</td><td>Tuck the pelvis, stay tall.</td></tr>
+              <tr><td>Hamstring and calf stretch</td><td class="machine">Bench</td><td>2 × 45 sec per leg</td><td>Foot on bench, hinge from the hips, keep the back flat.</td></tr>
+              <tr><td>Thoracic rotation</td><td class="machine">Floor</td><td>2 × 8 per side</td><td>Side-lying, rotate the top arm toward the ceiling.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Friday -->
+      <div class="panel" id="w-fri" role="tabpanel">
+        <div class="panel-head">
+          <h3>Friday: Lower Hypertrophy</h3>
+          <span class="focus">Focus: muscle volume and single-leg stability</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Exercise</th><th>Machine / Station</th><th>Sets × Reps</th><th>Setup and cues</th></tr></thead>
+            <tbody>
+              <tr><td>Leg press</td><td class="machine">Leg press</td><td>4 × 12–15</td><td>Full foot on platform. Slow lowering over 3 seconds, drive through the heels.</td></tr>
+              <tr><td>Goblet squat</td><td class="machine">Dumbbell or kettlebell, rack height</td><td>3 × 10</td><td>Hold the weight at the chest, elbows inside the knees, sit between the heels.</td></tr>
+              <tr><td>Single-leg RDL</td><td class="machine">Dumbbells</td><td>3 × 10 per leg</td><td>Light load, slow tempo, hips square to the floor.</td></tr>
+              <tr><td>Glute bridge</td><td class="machine">Floor or bench</td><td>3 × 12</td><td>Shoulders on the bench, drive hips up, squeeze for 1 second.</td></tr>
+              <tr><td>Cossack squat</td><td class="machine">Open floor</td><td>2 × 8 per side</td><td>Sit into one side, keep the other leg straight, heel down.</td></tr>
+              <tr><td>Side plank</td><td class="machine">Floor</td><td>3 × 30 sec per side</td><td>Stack the hips and shoulders, hold steady.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Saturday -->
+      <div class="panel" id="w-sat" role="tabpanel">
+        <div class="panel-head">
+          <h3>Saturday: Upper Hypertrophy + PT Circuit</h3>
+          <span class="focus">Focus: muscle volume and work capacity</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Exercise</th><th>Machine / Station</th><th>Sets × Reps</th><th>Setup and cues</th></tr></thead>
+            <tbody>
+              <tr><td>Incline bench press</td><td class="machine">Incline bench + dumbbells</td><td>4 × 10</td><td>Set the bench at about 30 degrees. Lower for 2–3 seconds, press to lockout.</td></tr>
+              <tr><td>Pull-up (grip variations)</td><td class="machine">Power rack pull-up bar</td><td>4 × max</td><td>Alternate overhand, underhand, and neutral grips. Use bands if you can't reach 6 reps.</td></tr>
+              <tr><td>One-arm dumbbell row</td><td class="machine">Flat bench + dumbbell</td><td>3 × 10 per side</td><td>Knee and hand on bench, pull the dumbbell toward the hip, full stretch at the bottom.</td></tr>
+              <tr><td>Lateral raise</td><td class="machine">Dumbbells</td><td>3 × 15</td><td>Light weight, lead with the elbows, stop at shoulder height.</td></tr>
+              <tr><td>Bench dip or rack dip</td><td class="machine">Power rack dip bars, or flat bench</td><td>3 × 10</td><td>Shoulders down and back, lower until upper arms are parallel to the floor.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <h3>PT Circuit: 4 rounds, 60 sec rest between rounds</h3>
+          <ul>
+            <li>8 push-ups on the floor</li>
+            <li>12 sit-ups on the floor</li>
+            <li>12 squats (bodyweight, no machine)</li>
+            <li>250 m on the <strong>rowing machine</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sunday -->
+      <div class="panel" id="w-sun" role="tabpanel">
+        <div class="rest-card">
+          <h3>Sunday: Rest</h3>
+          <p>No gym work. If you skate on Sunday, keep it light and easy. Take a short walk on the treadmill at 3 mph, 0% incline, for 20 minutes if you want movement. Sleep and nutrition matter most today.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <h3>Progression rules</h3>
+        <ul>
+          <li>When you hit the top of the rep range on every set, add 2.5 to 5 lb next session.</li>
+          <li>Stop each set one or two reps short of failure.</li>
+          <li>Every fifth week, cut volume by about 40% to recover.</li>
+          <li>On game days, skip heavy lower-body work and lift only after the ice, and keep it light.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nutrition -->
+  <section id="nutrition">
+    <div class="container">
+      <p class="eyebrow">Nutrition</p>
+      <h2>Daily targets</h2>
+      <p class="section-intro">Calibrated for a 250 lb, 43-year-old lifter in a muscle-building phase, with a surplus of about 300 calories above maintenance.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Target</th><th>Training and hockey days</th><th>Rest days</th></tr></thead>
+          <tbody>
+            <tr><td>Calories</td><td>~3,200 kcal</td><td>~2,850 kcal</td></tr>
+            <tr><td>Protein</td><td>~220 g (spread over 4–5 meals)</td><td>~220 g</td></tr>
+            <tr><td>Carbohydrates</td><td>~375 g</td><td>~280 g</td></tr>
+            <tr><td>Fat</td><td>85–90 g</td><td>85–90 g</td></tr>
+            <tr><td>Water</td><td>3.5–4.5 L, plus electrolytes on hot or long days</td><td>3.5 L</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Game Day Fueling -->
+  <section id="hockey-fuel" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <p class="eyebrow">Game Day Fueling</p>
+      <h2>Eat after the ice, not before</h2>
+      <p class="section-intro">Pre-game food makes you feel heavy on the ice, so most of your carbohydrates move earlier in the day and into the hours after practice or games.</p>
+
+      <ul class="meal-list">
+        <li>
+          <span class="meal-name">Breakfast</span>
+          <span class="meal-macros">~800 kcal · 60 g protein</span>
+          <span class="meal-desc">4 whole eggs and 1 cup egg whites, 1 cup oats cooked with 1 cup milk, banana, and berries. Eat about 4 hours before ice time.</span>
+        </li>
+        <li>
+          <span class="meal-name">Lunch (3+ hours before ice)</span>
+          <span class="meal-macros">~800 kcal · 50 g protein</span>
+          <span class="meal-desc">8 oz chicken breast, 1.5 cups rice, vegetables, 1 tbsp olive oil. Keep fat and fiber moderate so it digests before you skate.</span>
+        </li>
+        <li>
+          <span class="meal-name">Before ice</span>
+          <span class="meal-macros">Water and electrolytes only</span>
+          <span class="meal-desc">Hydrate steadily through the day, and sip electrolytes on the way to the rink. No solid food in the hour before you skate.</span>
+        </li>
+        <li>
+          <span class="meal-name">Post-session meal (within 60 min)</span>
+          <span class="meal-macros">~900 kcal · 60 g protein</span>
+          <span class="meal-desc">10 oz salmon, 2 cups sweet potato, vegetables. This is your main carb window, so eat it as soon as you can after practice or the game.</span>
+        </li>
+        <li>
+          <span class="meal-name">Evening</span>
+          <span class="meal-macros">~400 kcal · 50 g protein</span>
+          <span class="meal-desc">Whey shake with 1 cup milk, or 1.5 cups cottage cheese with nuts.</span>
+        </li>
+      </ul>
+
+      <div class="callout">
+        <h3>Rest days</h3>
+        <p>Cut the rice to 1 cup at lunch and keep the protein the same. Follow the same timing on lifting days.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Meal plan and snacks -->
+  <section id="meals">
+    <div class="container">
+      <p class="eyebrow">Meal Plan</p>
+      <h2>7-day meal plan</h2>
+      <p class="section-intro">About 3,200 kcal and 220 g protein on training days. Lunch goes at least 3 hours before ice, and the post-session meal goes within 60 minutes after. No solid food in the hour before you skate. Swap meals between days as you like, and keep the protein totals close.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Dinner / Post-session</th><th>Evening</th></tr></thead>
+          <tbody>
+            <tr><td>Mon (lift)</td><td>4 eggs + 1 cup egg whites, 1 cup oats with milk, banana</td><td>8 oz chicken breast, 1.5 cups rice, vegetables</td><td>10 oz salmon, 2 cups sweet potato, vegetables</td><td>1.5 cups cottage cheese with nuts</td></tr>
+            <tr><td>Tue (lift)</td><td>3 eggs + 1 cup egg whites, 2 slices whole-grain toast, banana</td><td>8 oz lean ground beef, 1.5 cups pasta, marinara, vegetables</td><td>Turkey and bean chili (8 oz turkey), 1 cup rice</td><td>Whey shake with 1 cup milk</td></tr>
+            <tr><td>Wed (hockey)</td><td>Oats with 1 cup milk, 2 eggs, berries</td><td>8 oz chicken, 1.5 cups potatoes, vegetables</td><td>Post-ice: 10 oz salmon, 2 cups rice, vegetables</td><td>Cottage cheese with nuts</td></tr>
+            <tr><td>Thu (rest)</td><td>2 cups Greek yogurt, 1/2 cup granola, berries, 2 eggs</td><td>2 cans tuna, whole-wheat wrap, large salad</td><td>8 oz lean steak, 2 cups potatoes, vegetables</td><td>Whey shake with 1 cup milk</td></tr>
+            <tr><td>Fri (lift)</td><td>Egg scramble (4 eggs + whites), oats with milk</td><td>Chicken burrito bowl: 8 oz chicken, 1.5 cups rice, black beans, salsa</td><td>10 oz salmon, 1.5 cups quinoa, vegetables</td><td>Cottage cheese with nuts</td></tr>
+            <tr><td>Sat (lift)</td><td>Protein oat pancakes: oats, 3 eggs, whey, banana</td><td>8 oz lean beef patty on a bun, potatoes, vegetables</td><td>8 oz chicken thighs, 1.5 cups pasta, vegetables</td><td>Whey shake with 1 cup milk</td></tr>
+            <tr><td>Sun (rest)</td><td>3 eggs, 2 slices whole-grain toast, fruit</td><td>Chicken salad sandwich on whole-grain bread, fruit</td><td>8 oz lean beef stir-fry, 1.5 cups rice, vegetables</td><td>Greek yogurt with honey</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top: 2.5rem;">Snacks</h3>
+      <p class="section-intro">Use these between meals on rest days and at least 3 hours before ice. Avoid them in the hour before a game.</p>
+      <ul class="meal-list">
+        <li>
+          <span class="meal-name">Greek yogurt with granola and berries</span>
+          <span class="meal-macros">~400 kcal · 30 g protein</span>
+          <span class="meal-desc">1.5 cups plain Greek yogurt, 1/4 cup granola, handful of berries.</span>
+        </li>
+        <li>
+          <span class="meal-name">Beef jerky and fruit</span>
+          <span class="meal-macros">~300 kcal · 25 g protein</span>
+          <span class="meal-desc">2 oz beef jerky (low-sugar), one apple or orange.</span>
+        </li>
+        <li>
+          <span class="meal-name">Cottage cheese with pineapple</span>
+          <span class="meal-macros">~350 kcal · 35 g protein</span>
+          <span class="meal-desc">1.5 cups cottage cheese with 1/2 cup pineapple.</span>
+        </li>
+        <li>
+          <span class="meal-name">Hard-boiled eggs and rice cakes</span>
+          <span class="meal-macros">~350 kcal · 25 g protein</span>
+          <span class="meal-desc">3 hard-boiled eggs, 2 rice cakes with 1 tbsp peanut butter.</span>
+        </li>
+        <li>
+          <span class="meal-name">Protein shake with banana</span>
+          <span class="meal-macros">~450 kcal · 40 g protein</span>
+          <span class="meal-desc">Whey, 1.5 cups milk, 1 banana, 1 tbsp peanut butter. Good for the post-session window.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Cycling -->
+  <section id="cycling" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <p class="eyebrow">Stationary Cycling</p>
+      <h2>Bike training</h2>
+      <p class="section-intro">The bike builds your aerobic base without adding joint load. Keep most rides easy, and put hard intervals on a day with no heavy legs.</p>
+
+      <div class="table-wrap">
+        <table class="schedule-table">
+          <thead><tr><th>Ride</th><th>When</th><th>Duration</th><th>Effort</th></tr></thead>
+          <tbody>
+            <tr><td>Easy Zone 2</td><td>Wednesday or Thursday</td><td>45 to 60 min</td><td>You can talk in full sentences. Steady resistance.</td></tr>
+            <tr><td>Intervals</td><td>Once a week, no heavy legs</td><td>6 × 3 min hard, 3 min easy</td><td>Hard, but you can finish every interval.</td></tr>
+            <tr><td>Hill repeats</td><td>Thursday or Sunday</td><td>4 × 2 min climb, full recovery</td><td>Hard but steady. Raise resistance or incline.</td></tr>
+            <tr><td>Long easy ride</td><td>Sunday, if not skating</td><td>60 to 90 min</td><td>Easy to moderate. Bring a snack after the first hour.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="box" style="margin-top: 1.5rem;">
+        <h3>Log a ride</h3>
+        <form id="ride-form" class="tracker-form">
+          <label>Date
+            <input class="txt" type="date" id="ride-date" required>
+          </label>
+          <label>Ride type
+            <select class="txt" id="ride-type">
+              <option>Easy Zone 2</option>
+              <option>Intervals</option>
+              <option>Hill repeats</option>
+              <option>Long easy ride</option>
+            </select>
+          </label>
+          <label>Minutes
+            <input class="txt" type="number" id="ride-minutes" min="1" max="300" step="1" placeholder="e.g. 50" required>
+          </label>
+          <label>Avg resistance
+            <input class="txt" type="number" id="ride-resistance" min="1" max="100" step="1" placeholder="e.g. 25">
+          </label>
+          <label>Distance (mi, optional)
+            <input class="txt" type="number" id="ride-distance" min="0" step="0.1" placeholder="e.g. 12">
+          </label>
+          <label class="wide">How it felt
+            <input class="txt" type="text" id="ride-feel" placeholder="e.g. Legs fresh, could have pushed harder">
+          </label>
+          <button class="btn-sm primary" type="submit">Save ride</button>
+        </form>
+        <div id="ride-status" class="status" style="color: var(--accent-2); font-size: 0.9rem;"></div>
+        <ul id="ride-list" class="log-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Weigh-ins -->
+  <section id="weighins">
+    <div class="container">
+      <p class="eyebrow">Progress</p>
+      <h2>Weigh-ins</h2>
+      <p class="section-intro">Weigh in on the same schedule as your partner, so you can compare progress at the same points. Weigh first thing in the morning, after the bathroom and before eating or drinking. Use the same scale each time.</p>
+
+      <div class="table-wrap" style="margin-bottom: 1.5rem;">
+        <table class="schedule-table">
+          <thead><tr><th>Checkpoint</th><th>When</th><th>What to look at</th></tr></thead>
+          <tbody>
+            <tr><td>Baseline</td><td>Day 1, before starting</td><td>Starting weight and waist measurement.</td></tr>
+            <tr><td>Check 1</td><td>Week 2</td><td>Early trend. Expect some water-weight swings.</td></tr>
+            <tr><td>Check 2</td><td>Week 4</td><td>Compare with baseline. Adjust nutrition if the trend is flat.</td></tr>
+            <tr><td>Check 3</td><td>Week 8</td><td>Re-test strength and waist. Review the cycling log.</td></tr>
+            <tr><td>Check 4</td><td>Week 12</td><td>Full re-test and goal review.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="box">
+        <p style="margin-bottom: 1rem;">Daily weight changes by 2 to 3 lb from water, salt, and food, so judge progress by the trend across weeks rather than one reading.</p>
+        <form id="weigh-form" class="tracker-form">
+          <label>Date
+            <input class="txt" type="date" id="weigh-date" required>
+          </label>
+          <label>Weight (lb)
+            <input class="txt" type="number" id="weigh-value" min="50" max="500" step="0.1" placeholder="e.g. 250" required>
+          </label>
+          <label>Waist (in, optional)
+            <input class="txt" type="number" id="waist-value" min="10" max="90" step="0.25" placeholder="e.g. 36">
+          </label>
+          <button class="btn-sm primary" type="submit">Add weigh-in</button>
+        </form>
+        <div id="weigh-status" style="color: var(--accent-2); font-size: 0.9rem;"></div>
+        <ul id="weigh-list" class="log-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <p class="eyebrow">FAQ</p>
+      <h2>Common questions</h2>
+      <p class="section-intro" style="margin-bottom: 1.5rem;">Answers to the questions most players ask about this plan.</p>
+
+      <details>
+        <summary>What if I feel hungry before a game?</summary>
+        <p>Have a small, low-fat, low-fiber snack at least 2 to 3 hours before you skate, such as a banana or a few bites of white rice. Keep it small. If hunger persists, a larger lunch earlier in the day usually solves it.</p>
+      </details>
+      <details>
+        <summary>Can I train the same day as hockey?</summary>
+        <p>Yes, but keep lifting light on game days and do it after the ice, not before. Heavy lower-body work on game day will reduce your leg power on the ice.</p>
+      </details>
+      <details>
+        <summary>What if a machine isn't available at my gym?</summary>
+        <p>Swap in a similar movement. Use goblet squats for the leg press, dumbbell rows for the chest-supported row, and push-ups for the bench if you need to. Keep the same sets and reps.</p>
+      </details>
+      <details>
+        <summary>Do I need a medical check before starting?</summary>
+        <p>Yes, especially if you have not trained in a while, have joint or heart problems, or have high blood pressure. Stop any exercise that causes chest pain, dizziness, or pain that does not ease with rest.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p><strong>Disclaimer:</strong> This program is for general fitness information and is not medical advice. Consult a physician before starting any new training or diet plan.</p>
+    <p>&copy; <span id="year"></span> Hockey Strength Program</p>
+  </div>
+</footer>
+
+<script>
+  // Workout day tabs
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.setAttribute('aria-selected', 'true');
+      document.getElementById(tab.dataset.target).classList.add('active');
+    });
+  });
+
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---------- Workout logging (saved in this browser with localStorage) ---------- */
+  const LOG_KEY = 'hsp-workout-log';
+  const DAY_NAMES = {
+    'w-mon': 'Monday', 'w-tue': 'Tuesday', 'w-wed': 'Wednesday',
+    'w-thu': 'Thursday', 'w-fri': 'Friday', 'w-sat': 'Saturday'
+  };
+
+  function esc(value) {
+    const d = document.createElement('div');
+    d.textContent = value;
+    return d.innerHTML;
+  }
+
+  function loadLog() {
+    try { return JSON.parse(localStorage.getItem(LOG_KEY)) || []; }
+    catch (e) { return []; }
+  }
+
+  function storeLog(log) {
+    try { localStorage.setItem(LOG_KEY, JSON.stringify(log)); }
+    catch (e) { alert('Could not save. Your browser may be blocking local storage.'); }
+  }
+
+  function formatTime(totalSeconds) {
+    const s = Math.max(0, Math.round(totalSeconds));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const sec = s % 60;
+    const pad = n => String(n).padStart(2, '0');
+    return h > 0 ? `${h}:${pad(m)}:${pad(sec)}` : `${pad(m)}:${pad(sec)}`;
+  }
+
+  function barHTML() {
+    return `
+      <div class="log-bar">
+        <span class="clock" data-clock>00:00</span>
+        <button class="btn-sm primary" data-start type="button">Start</button>
+        <button class="btn-sm" data-stop type="button">Stop</button>
+        <button class="btn-sm" data-reset type="button">Reset</button>
+        <label class="manual">or enter minutes
+          <input class="txt" type="number" min="0" step="1" data-manual placeholder="e.g. 55">
+        </label>
+        <textarea class="txt" rows="2" data-notes placeholder="How it went: energy, weights, anything to note"></textarea>
+        <button class="btn-sm primary" data-save type="button">Save session</button>
+        <span class="status" data-status></span>
+      </div>`;
+  }
+
+  // Add a Done column, a What I did column, and a checkbox and input to each exercise row
+  Object.keys(DAY_NAMES).forEach(id => {
+    const panel = document.getElementById(id);
+    if (!panel) return;
+    const table = panel.querySelector('table');
+    const headRow = table.querySelector('thead tr');
+    headRow.insertAdjacentHTML('afterbegin', '<th>Done</th>');
+    headRow.insertAdjacentHTML('beforeend', '<th>What I did</th>');
+
+    table.querySelectorAll('tbody tr').forEach((tr, i) => {
+      tr.insertAdjacentHTML('afterbegin',
+        `<td class="done-cell"><input type="checkbox" data-row="${i}" aria-label="Completed"></td>`);
+      tr.insertAdjacentHTML('beforeend',
+        `<td><input class="txt" type="text" data-detail="${i}" placeholder="e.g. 3 x 5 at 185 lb"></td>`);
+    });
+
+    panel.querySelector('.table-wrap').insertAdjacentHTML('beforebegin', barHTML());
+    setupBar(panel, id);
+  });
+
+  // History section goes at the end of the workouts section
+  const historyWrap = document.createElement('div');
+  historyWrap.className = 'history';
+  historyWrap.innerHTML = `
+    <p class="eyebrow">Your Log</p>
+    <h3>Workout history</h3>
+    <p class="section-intro">Sessions you save appear here, newest first. Entries stay in this browser only.</p>
+    <div id="history-list" class="history-list"></div>`;
+  document.querySelector('#workouts .container').appendChild(historyWrap);
+
+  function setupBar(panel, id) {
+    const bar = panel.querySelector('.log-bar');
+    const clock = bar.querySelector('[data-clock]');
+    const status = bar.querySelector('[data-status]');
+    let startedAt = 0;
+    let elapsed = 0;
+    let timer = null;
+
+    function tick() {
+      elapsed = Date.now() - startedAt;
+      clock.textContent = formatTime(elapsed / 1000);
+    }
+
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+      if (startedAt) { elapsed = Date.now() - startedAt; startedAt = 0; }
+      clock.textContent = formatTime(elapsed / 1000);
+    }
+
+    bar.querySelector('[data-start]').addEventListener('click', () => {
+      if (timer) return;
+      startedAt = Date.now() - elapsed;
+      tick();
+      timer = setInterval(tick, 1000);
+      status.textContent = '';
+    });
+
+    bar.querySelector('[data-stop]').addEventListener('click', stop);
+
+    bar.querySelector('[data-reset]').addEventListener('click', () => {
+      stop();
+      elapsed = 0;
+      clock.textContent = '00:00';
+    });
+
+    bar.querySelector('[data-save]').addEventListener('click', () => {
+      stop();
+      const manual = parseFloat(bar.querySelector('[data-manual]').value);
+      const seconds = !isNaN(manual) && manual > 0
+        ? Math.round(manual * 60)
+        : Math.round(elapsed / 1000);
+
+      const rows = panel.querySelectorAll('tbody tr');
+      const exercises = [];
+      rows.forEach((tr, i) => {
+        const cb = tr.querySelector(`input[type="checkbox"][data-row="${i}"]`);
+        const detail = tr.querySelector(`input[data-detail="${i}"]`);
+        exercises.push({
+          name: tr.querySelectorAll('td')[1].textContent.trim(),
+          done: !!(cb && cb.checked),
+          detail: detail ? detail.value.trim() : ''
+        });
+      });
+
+      const anyDone = exercises.some(e => e.done || e.detail);
+      if (!seconds && !anyDone && !bar.querySelector('[data-notes]').value.trim()) {
+        status.textContent = 'Start the timer, enter a time, or check off an exercise first.';
+        return;
+      }
+
+      const log = loadLog();
+      log.unshift({
+        id: String(Date.now()),
+        day: DAY_NAMES[id],
+        date: new Date().toISOString(),
+        seconds,
+        notes: bar.querySelector('[data-notes]').value.trim(),
+        exercises
+      });
+      storeLog(log);
+
+      // Reset the form for the next session
+      elapsed = 0;
+      clock.textContent = '00:00';
+      bar.querySelector('[data-manual]').value = '';
+      bar.querySelector('[data-notes]').value = '';
+      panel.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+      panel.querySelectorAll('input[data-detail]').forEach(inp => inp.value = '');
+      status.textContent = 'Session saved.';
+      renderHistory();
+    });
+  }
+
+  function renderHistory() {
+    const list = document.getElementById('history-list');
+    const log = loadLog();
+    if (!log.length) {
+      list.innerHTML = '<p class="empty">No sessions saved yet. Check off exercises and save a session to see it here.</p>';
+      return;
+    }
+    list.innerHTML = log.map(entry => {
+      const doneCount = entry.exercises.filter(e => e.done).length;
+      const date = new Date(entry.date).toLocaleString(undefined, {
+        weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'
+      });
+      const items = entry.exercises.map(e => {
+        const mark = e.done ? '&#10003;' : '&#8211;';
+        const detail = e.detail ? ` · ${esc(e.detail)}` : '';
+        return `<li class="${e.done ? 'ok' : ''}">${mark} ${esc(e.name)}${detail}</li>`;
+      }).join('');
+      return `
+        <article class="history-entry">
+          <header class="h-top">
+            <h4>${esc(entry.day)}</h4>
+            <span class="meta">${esc(date)} · ${entry.seconds ? formatTime(entry.seconds) : 'no time'} · ${doneCount}/${entry.exercises.length} done</span>
+          </header>
+          <ul>${items}</ul>
+          ${entry.notes ? `<p class="notes">${esc(entry.notes)}</p>` : ''}
+          <p style="margin-top:0.6rem;"><button class="btn-sm danger" type="button" data-delete="${entry.id}">Delete</button></p>
+        </article>`;
+    }).join('');
+  }
+
+  document.getElementById('history-list').addEventListener('click', e => {
+    const id = e.target.getAttribute('data-delete');
+    if (!id) return;
+    storeLog(loadLog().filter(entry => entry.id !== id));
+    renderHistory();
+  });
+
+  renderHistory();
+
+  /* ---------- Ride log and weigh-ins (saved in this browser) ---------- */
+  const RIDE_KEY = 'hsp-ride-log';
+  const WEIGH_KEY = 'hsp-weigh-ins';
+
+  function readList(key) {
+    try { return JSON.parse(localStorage.getItem(key)) || []; }
+    catch (e) { return []; }
+  }
+  function writeList(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); }
+    catch (e) { alert('Could not save. Your browser may be blocking local storage.'); }
+  }
+  function escText(value) {
+    const d = document.createElement('div');
+    d.textContent = value;
+    return d.innerHTML;
+  }
+  const dateToday = () => new Date().toISOString().slice(0, 10);
+  document.getElementById('ride-date').value = dateToday();
+  document.getElementById('weigh-date').value = dateToday();
+
+  function renderRides() {
+    const rides = readList(RIDE_KEY).sort((a, b) => b.date.localeCompare(a.date));
+    const list = document.getElementById('ride-list');
+    if (!rides.length) {
+      list.innerHTML = '<li style="background:none;color:var(--muted);">No rides logged yet.</li>';
+      return;
+    }
+    list.innerHTML = rides.map(r => `
+      <li>
+        <span>${escText(r.date)} · ${escText(r.type)} · ${r.minutes} min${r.resistance ? ` · resistance ${r.resistance}` : ''}${r.distance ? ` · ${r.distance} mi` : ''}${r.feel ? ` · ${escText(r.feel)}` : ''}</span>
+        <button class="btn-sm danger" type="button" data-del-ride="${r.id}">Delete</button>
+      </li>`).join('');
+  }
+
+  function renderWeighIns() {
+    const entries = readList(WEIGH_KEY).sort((a, b) => b.date.localeCompare(a.date));
+    const list = document.getElementById('weigh-list');
+    if (!entries.length) {
+      list.innerHTML = '<li style="background:none;color:var(--muted);">No weigh-ins yet.</li>';
+      return;
+    }
+    const oldest = entries[entries.length - 1].weight;
+    list.innerHTML = entries.map(e => {
+      const diff = e.weight - oldest;
+      const diffText = entries.length > 1 ? ` · ${diff > 0 ? '+' : ''}${diff.toFixed(1)} lb since first` : '';
+      return `
+        <li>
+          <span>${escText(e.date)} · ${e.weight.toFixed(1)} lb${e.waist ? ` · waist ${e.waist.toFixed(2)} in` : ''}${diffText}</span>
+          <button class="btn-sm danger" type="button" data-del-weigh="${e.id}">Delete</button>
+        </li>`;
+    }).join('');
+  }
+
+  document.getElementById('ride-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const dist = parseFloat(document.getElementById('ride-distance').value);
+    const res = parseInt(document.getElementById('ride-resistance').value, 10);
+    const rides = readList(RIDE_KEY);
+    rides.push({
+      id: String(Date.now()),
+      date: document.getElementById('ride-date').value,
+      type: document.getElementById('ride-type').value,
+      minutes: parseInt(document.getElementById('ride-minutes').value, 10),
+      resistance: isNaN(res) ? null : res,
+      distance: isNaN(dist) ? null : dist,
+      feel: document.getElementById('ride-feel').value.trim()
+    });
+    writeList(RIDE_KEY, rides);
+    document.getElementById('ride-minutes').value = '';
+    document.getElementById('ride-resistance').value = '';
+    document.getElementById('ride-distance').value = '';
+    document.getElementById('ride-feel').value = '';
+    document.getElementById('ride-status').textContent = 'Ride saved.';
+    renderRides();
+  });
+
+  document.getElementById('weigh-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const weight = parseFloat(document.getElementById('weigh-value').value);
+    const waist = parseFloat(document.getElementById('waist-value').value);
+    const entries = readList(WEIGH_KEY);
+    entries.push({
+      id: String(Date.now()),
+      date: document.getElementById('weigh-date').value,
+      weight,
+      waist: isNaN(waist) ? null : waist
+    });
+    writeList(WEIGH_KEY, entries);
+    document.getElementById('weigh-value').value = '';
+    document.getElementById('waist-value').value = '';
+    document.getElementById('weigh-status').textContent = 'Weigh-in saved.';
+    renderWeighIns();
+  });
+
+  document.getElementById('ride-list').addEventListener('click', e => {
+    const id = e.target.getAttribute('data-del-ride');
+    if (!id) return;
+    writeList(RIDE_KEY, readList(RIDE_KEY).filter(r => r.id !== id));
+    renderRides();
+  });
+
+  document.getElementById('weigh-list').addEventListener('click', e => {
+    const id = e.target.getAttribute('data-del-weigh');
+    if (!id) return;
+    writeList(WEIGH_KEY, readList(WEIGH_KEY).filter(w => w.id !== id));
+    renderWeighIns();
+  });
+
+  renderRides();
+  renderWeighIns();
+</script>
+
+
+<script>
+  window.SITE_CONFIG = {
+    appName: 'Hockey Strength Program',
+    manifest: 'manifest.json',
+    weightKey: 'hsp-weigh-ins',
+    chartAnchor: 'weigh-list',
+    todayMap: { 1: 'w-mon', 2: 'w-tue', 3: 'w-wed', 4: 'w-thu', 5: 'w-fri', 6: 'w-sat' },
+    progression: true
+  };
+</script>
+<script src="site-tools.js"></script>
+</body>
+</html>
